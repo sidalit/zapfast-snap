@@ -1,0 +1,92 @@
+name: zapfast
+base: core26
+version: '0.21.1'
+title: ZapFast
+icon: snap/gui/zapfast.png
+summary: A native WhatsApp client with messaging, media and calls
+description: |
+  ZapFast is a native WhatsApp client built with Rust and egui. Link your
+  phone, send messages and attachments, play media, record voice messages,
+  make calls and keep an encrypted local archive of your conversations.
+
+  Connect the password-manager-service interface before linking your phone.
+  Recording and video calls also need the audio-record and camera interfaces.
+  ZapFast is an unofficial client and is not affiliated with WhatsApp or Meta.
+license: MIT
+grade: stable
+confinement: strict
+website: https://zapfast.rocks
+source-code:
+  - https://github.com/crmne/zapfast
+  - https://github.com/sidalit/zapfast-snap
+issues:
+  - https://github.com/crmne/zapfast/issues
+  - https://github.com/sidalit/zapfast-snap/issues
+contact: https://github.com/sidalit/zapfast-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  zapfast:
+    command: bin/zapfast
+    extensions: [gnome]
+    plugs:
+      - audio-playback
+      - audio-record
+      - camera
+      - home
+      - mpris
+      - network
+      - network-bind
+      - password-manager-service
+      - removable-media
+      - unity7
+    environment:
+      PATH: $SNAP/usr/bin:$PATH
+      XDG_STATE_HOME: $SNAP_USER_COMMON/.local/state
+
+parts:
+  zapfast:
+    plugin: rust
+    source: https://github.com/crmne/zapfast.git
+    source-tag: v$SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+    rust-channel: stable
+    rust-ignore-toolchain-file: true
+    build-environment:
+      - CARGO_BUILD_JOBS: $CRAFT_PARALLEL_BUILD_COUNT
+    build-packages:
+      - build-essential
+      - clang
+      - cmake
+      - libasound2-dev
+      - libclang-dev
+      - libgl1-mesa-dev
+      - libpipewire-0.3-dev
+      - libwayland-dev
+      - libxkbcommon-dev
+      - nasm
+      - patch
+      - perl
+      - pkg-config
+    stage-packages:
+      - ffmpeg
+      - libxkbcommon-x11-0
+    override-pull: |
+      craftctl default
+      patch -p1 < "$CRAFT_PROJECT_DIR/snap/local/strict-desktop.patch"
+    override-build: |
+      cargo build --release --locked --bin zapfast
+      install -Dm755 target/release/zapfast "$CRAFT_PART_INSTALL/bin/zapfast"
+      install -Dm644 "$CRAFT_PROJECT_DIR/snap/gui/zapfast.png" \
+        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/256x256/apps/zapfast_zapfast.png"
+      install -Dm644 LICENSE THIRD-PARTY-NOTICES.md \
+        -t "$CRAFT_PART_INSTALL/usr/share/doc/zapfast"
+      install -Dm644 assets/fonts/Inter-LICENSE.txt assets/fonts/NotoColorEmoji-LICENSE.txt \
+        -t "$CRAFT_PART_INSTALL/usr/share/doc/zapfast"
+      install -Dm644 assets/icons/LICENSE.txt \
+        "$CRAFT_PART_INSTALL/usr/share/doc/zapfast/LICENSE.icons"
+    prime:
+      - -usr/share/man

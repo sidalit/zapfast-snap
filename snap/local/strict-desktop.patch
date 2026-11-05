@@ -1,0 +1,67 @@
+--- a/src/autostart.rs
++++ b/src/autostart.rs
+@@ -38,7 +38,11 @@
+                 #[cfg(target_os = "macos")]
+                 move_launch_agent();
+                 Outcome {
+-                    state: Ok(autostart().state()),
++                    state: Ok(if std::env::var_os("SNAP").is_some() {
++                        State::Unsupported
++                    } else {
++                        autostart().state()
++                    }),
+                     changed: false,
+                 }
+             },
+@@ -50,9 +54,13 @@
+     pub fn set(&mut self, enabled: bool, wake: impl Fn() + Send + 'static) {
+         self.spawn(
+             move || Outcome {
+-                state: autostart()
+-                    .set(enabled.then_some(Start::Hidden))
+-                    .map_err(|error| error.to_string()),
++                state: if std::env::var_os("SNAP").is_some() {
++                    Err("Launch at login is unavailable in this snap.".into())
++                } else {
++                    autostart()
++                        .set(enabled.then_some(Start::Hidden))
++                        .map_err(|error| error.to_string())
++                },
+                 changed: true,
+             },
+             wake,
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -618,7 +618,7 @@
+         .with_app_id(if demo {
+             "zapfast-demo".to_owned()
+         } else {
+-            fastframe_desktop::desktop_entry("zapfast")
++            fastframe_desktop::desktop_entry("zapfast_zapfast")
+         });
+     // The remembered size and position, from the settings, over the default
+     // size. Demo runs keep their fixed screenshot size.
+--- a/src/app.rs
++++ b/src/app.rs
+@@ -1415,7 +1415,7 @@
+         app.pauses_media = true;
+         app.call_tones = crate::call_tones::Tones::new(true);
+         app.badge = Some(crate::notify::Badge::new(fastframe_desktop::desktop_entry(
+-            "zapfast",
++            "zapfast_zapfast",
+         )));
+         app.custom_themes
+             .enable_desktop_themes(crate::theme::DESKTOP_THEMES);
+--- a/src/notify.rs
++++ b/src/notify.rs
+@@ -460,8 +460,8 @@
+     let client = match CLIENT.get_or_init(|| {
+         Client::new(
+             App::new(notification_app_id(), "ZapFast")
+-                .desktop_entry("zapfast")
+-                .icon("zapfast")
++                .desktop_entry("zapfast_zapfast")
++                .icon("zapfast_zapfast")
+                 // ZapFast's green, the theme's accent, behind the logo on
+                 // Windows toasts, so Windows 11's dark theme leaves it as drawn.
+                 .logo(
