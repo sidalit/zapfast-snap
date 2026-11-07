@@ -69,14 +69,6 @@ sudo snap install snapcraft --classic
 snapcraft pack
 ```
 
-```bash
-sudo snap install --dangerous ./zapfast_*.snap
-sudo snap connect zapfast:password-manager-service
-zapfast
-```
-
-The recipe builds the tagged Rust source natively on amd64 and arm64.
-
 ## Support
 
 - **Installation or snap issues:** [open a packaging issue](https://github.com/sidalit/zapfast-snap/issues).
