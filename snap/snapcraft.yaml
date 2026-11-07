@@ -72,7 +72,6 @@ parts:
       - perl
       - pkg-config
     stage-packages:
-      - ffmpeg
       - libxkbcommon-x11-0
     override-pull: |
       craftctl default
@@ -90,3 +89,9 @@ parts:
         "$CRAFT_PART_INSTALL/usr/share/doc/zapfast/LICENSE.icons"
     prime:
       - -usr/share/man
+
+  runtime:
+    plugin: nil
+    stage-slices:
+      - ffmpeg_bins
+      - ffmpeg_conf
