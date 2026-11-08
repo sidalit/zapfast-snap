@@ -45,6 +45,7 @@ apps:
       - unity7
     environment:
       PATH: $SNAP/usr/bin:$PATH
+      PULSE_COOKIE: $SNAP_REAL_HOME/.config/pulse/cookie
       XDG_STATE_HOME: $SNAP_USER_COMMON/.local/state
 
 parts:
