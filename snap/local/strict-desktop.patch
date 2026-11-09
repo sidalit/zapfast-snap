@@ -30,17 +30,6 @@
                  changed: true,
              },
              wake,
---- a/src/main.rs
-+++ b/src/main.rs
-@@ -618,7 +618,7 @@
-         .with_app_id(if demo {
-             "zapfast-demo".to_owned()
-         } else {
--            fastframe_desktop::desktop_entry("zapfast")
-+            fastframe_desktop::desktop_entry("zapfast_zapfast")
-         });
-     // The remembered size and position, from the settings, over the default
-     // size. Demo runs keep their fixed screenshot size.
 --- a/src/app.rs
 +++ b/src/app.rs
 @@ -1415,7 +1415,7 @@
