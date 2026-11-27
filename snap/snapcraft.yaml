@@ -9,8 +9,11 @@ description: |
   phone, send messages and attachments, play media, record voice messages,
   make calls and keep an encrypted local archive of your conversations.
 
-  Connect the password-manager-service interface before linking your phone.
-  Recording and video calls also need the audio-record and camera interfaces.
+  Before linking your phone, connect the desktop keyring:
+
+     sudo snap connect zapfast:password-manager-service
+
+  Voice recording and video calls also need audio-record and camera.
   ZapFast is an unofficial client and is not affiliated with WhatsApp or Meta.
 license: MIT
 grade: stable
