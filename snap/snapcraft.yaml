@@ -1,6 +1,6 @@
 name: zapfast
 base: core26
-version: '0.21.3'
+version: '0.22.0'
 title: ZapFast
 icon: snap/gui/zapfast.png
 summary: A native WhatsApp client with messaging, media and calls
