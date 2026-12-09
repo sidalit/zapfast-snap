@@ -43,6 +43,7 @@ apps:
       - mpris
       - network
       - network-bind
+      - network-status
       - password-manager-service
       - removable-media
       - unity7
