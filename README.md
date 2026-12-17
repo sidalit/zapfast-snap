@@ -76,4 +76,4 @@ snapcraft pack
 
 ## License
 
-Snap packaging: [MIT](LICENSE).
+Snap packaging: [MIT](https://github.com/sidalit/zapfast-snap/blob/main/LICENSE).
