@@ -5,15 +5,36 @@ title: ZapFast
 icon: snap/gui/zapfast.png
 summary: A native WhatsApp client with messaging, media and calls
 description: |
-  ZapFast is a native WhatsApp client built with Rust and egui. Link your
-  phone, send messages and attachments, play media, record voice messages,
-  make calls and keep an encrypted local archive of your conversations.
+  ZapFast is a native WhatsApp client. Link your phone, send messages and
+  attachments, play media, record voice messages, make calls and keep an
+  encrypted local archive of your conversations.
 
-  Before linking your phone, connect the desktop keyring:
+  **Getting started**
+
+  Connect your desktop keyring as shown below, then open ZapFast from your
+  application menu. On your phone, open WhatsApp, choose Linked devices and
+  scan the QR code.
+
+  **Access**
+
+  ZapFast can open files in your home directory. It keeps its encryption keys
+  in the desktop keyring. Before linking your phone, run:
 
      sudo snap connect zapfast:password-manager-service
 
-  Voice recording and video calls also need audio-record and camera.
+  To record voice messages and make calls, run:
+
+     sudo snap connect zapfast:audio-record
+
+  To make video calls, run:
+
+     sudo snap connect zapfast:camera
+
+  To pause another music player during voice messages, for example LiMusic,
+  run:
+
+     sudo snap connect zapfast:mpris limusic:mpris
+
   ZapFast is an unofficial client and is not affiliated with WhatsApp or Meta.
 license: MIT
 grade: stable
